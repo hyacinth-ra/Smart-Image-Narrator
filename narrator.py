@@ -11,9 +11,13 @@ def load_model():
     return processor, model
 
 
-def generate_caption(image: Image.Image, processor, model) -> str:
-    """Generate a text caption for a PIL Image."""
-    inputs = processor(image.convert("RGB"), return_tensors="pt")
+def generate_caption(image: Image.Image, processor, model, user_context: str = "") -> str:
+    """Generate a text caption for a PIL Image.
+
+    If user_context is provided, BLIP uses it as a prompt to guide the caption.
+    """
+    text = user_context.strip() if user_context.strip() else None
+    inputs = processor(image.convert("RGB"), text=text, return_tensors="pt")
     out = model.generate(**inputs, max_new_tokens=MAX_NEW_TOKENS, num_beams=4)
     return processor.decode(out[0], skip_special_tokens=True)
 

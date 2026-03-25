@@ -20,11 +20,16 @@ if uploaded_file:
     image = Image.open(uploaded_file).convert("RGB")
     st.image(image, use_container_width=True)
 
+    user_context = st.text_input(
+        "Additional context (optional)",
+        placeholder="e.g. this is a photo from my trip to Japan"
+    )
+
     if st.button("Narrate Image", type="primary"):
         processor, model = get_model()
 
         with st.spinner("Generating caption..."):
-            caption = generate_caption(image, processor, model)
+            caption = generate_caption(image, processor, model, user_context)
 
         st.success(f"**Caption:** {caption}")
 
